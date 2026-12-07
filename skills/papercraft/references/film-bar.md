@@ -6,9 +6,25 @@ owner rejected the first two and accepted the third. Every rule below is somethi
 the owner had to point out. The aim is that the first cut you show is at least as good as that third cut, so the owner
 never has to list your mistakes.
 
-Contents: 1 Why the demos look better; 2 Printed assets from an image tool; 3 The cast; 4 Fill every shot (the shot
-plan); 5 Light: glow without bloom; 6 Camera and framing; 7 Rebuild, don't patch; 8 The check before you show it;
-9 What the two rejected cuts looked like
+Contents: 0 Start from the thumbnail scene and the hook; 1 Why the demos look better; 2 Printed assets from an image
+tool; 3 The cast; 4 Fill every shot (the shot plan); 5 Light: glow without bloom; 6 Camera and framing; 7 Rebuild,
+don't patch; 8 The check before you show it; 9 What the two rejected cuts looked like
+
+## 0. Start from the thumbnail scene and the hook
+
+The second film, *Paper Town*, passed every gate here and still underperformed once posted: the hook was weak, and
+some props and camera angles were boring or sloppy. So a Short is planned backwards, before any script or set:
+
+1. **The thumbnail scene.** A Shorts thumbnail is not a poster with big words. It is a frame of the film itself, the
+   picture that is the visual hook. Pitch every concept as that one frame first. Render it as a real still and build
+   the opening shot around it.
+2. **The triple hook, in the first 2-3 s.** A visual hook (the thumbnail scene, moving), an audio hook (a sound or a
+   line that grabs) and a contextual hook (the viewer knows at once what this is and why to stay). All three, every
+   film. If one is missing, the concept is not ready.
+3. **A re-hook at 10-15 s.** A new question, twist or escalation before attention drops.
+4. **The body, then the payoff**, or several payoffs, each one paying off something the hook or a re-hook opened.
+
+Write these five lines (thumbnail scene, visual, audio, contextual hook, re-hook) above the shot plan of section 4.
 
 ## 1. Why the demos look better
 
@@ -121,6 +137,13 @@ The kit has no bloom pass. A night film without glow reads as dead cardboard. Wh
 
 ## 6. Camera and framing
 
+- **Every shot has a camera idea.** A reveal, a push in with a reason, a low hero angle, a match cut, a whip to the
+  next beat. A safe medium shot with nothing happening to the frame is the "boring" the owner flagged in *Paper Town*.
+  Write the idea in the shot's plan row; if you cannot name it, the shot has none.
+- **Props are placed for the shot, not left where the set put them.** Re-dress each shot for its own composition:
+  lead the eye to the hero, frame them, fill the corners. A prop half cut by the edge, floating, sunk into the ground
+  or sitting at a random angle reads as sloppy. Check the blocking stills (first, middle and last frame of every shot)
+  before animating anything.
 - **Diorama wides.** High angle (pitch 50-64), a narrow sharp band (0.28-0.32 of the frame), max blur 20-24 px at
   1080. The strong tilt-shift sells the miniature. The street-level wide of the rejected cuts read as a game camera.
 - **Close shots** fill the frame with the cast, in the delivery shape: at 9:16 the whole figure at 45-60 % of the
