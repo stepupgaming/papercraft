@@ -5,11 +5,11 @@ description: >-
   4K) in a handcrafted pop-up book papercraft style, for any subject (a Mars base, a reef city, a village): printed
   cardstock pieces with thin cut edges that fold up on hinges from a printed ground, soft layered shadows coloured by
   the world, a tilt-shift macro lens, calm hinge motion and soft paper sounds, built in the browser with three.js or
-  Canvas/SVG/CSS and no image generation needed. Use when something should look, move or sound like paper or card
-  (pop-up, papercraft, paper diorama, cut-out, made of paper, handmade, storybook). Not for real folding instructions,
-  printable craft patterns, or paper as in documents.
+  Canvas/SVG/CSS (films print their pieces from an image tool when one is available). Use when something should look,
+  move or sound like paper or card (pop-up, papercraft, paper diorama, cut-out, made of paper, handmade, storybook).
+  Not for real folding instructions, printable craft patterns, or paper as in documents.
 license: MIT
-compatibility: Templates and kit run in any modern browser (three.js r187 via CDN). Scripts need Python 3 with numpy and Pillow; capture.py also needs Playwright with Chrome, and ffmpeg for video. Image generation is optional, used only when the user asks.
+compatibility: Templates and kit run in any modern browser (three.js r187 via CDN). Scripts need Python 3 with numpy and Pillow; capture.py also needs Playwright with Chrome, and ffmpeg for video. Image generation is optional, used when the user asks and by default for films when an image tool is available.
 metadata:
   author: xikhar
   version: "0.7.0"
@@ -74,7 +74,8 @@ Get these right on every run; each line says why. Details and more numbers live 
    frame looks crisp; `measure.py` focusHeight reads ~0.55-0.75, the source game's frames 0.67-0.72), blur growing
    above and below to 12-18 px radius at 1080p, driven by depth as well as screen height. Big blurred pieces
    overlapping the bottom edge sell the miniature scale. These numbers are for 16:9; any other frame (a 9:16 Reel, a
-   square post, 4K) keeps the lens on its short side and the harness reframes it (`formats.md`).
+   square post, 4K) keeps the lens on its short side; an interactive scene lets the harness reframe it, a film is
+   staged and shot in its own shape from the plan on (`formats.md` 1 and 3a).
 7. **The brief's own palette, built the paper way.** Derive the colours from your subject, mood and time of day
    (`palettes.md` section 3): never the example scene's or the gallery's hexes as they are (blind tests copied
    the example's roofs and greens into a space station). What stays: one lead family the pieces carry, on a pale,
@@ -156,10 +157,12 @@ by its kind:
 - Never copy third-party characters, logos, text or whole compositions, and never ship third-party images (keep
   references in a folder that does not ship). The gallery stays the quality bar, never a reference for content.
 
-**Image generation, only when the user asks for it.** Use an image tool when one is available and the user says to
-use it; otherwise stay procedural (say so if they asked and there is none). Never wait on it: if a call fails, stay
-procedural; everything in this skill is reachable without it. It makes references that set the direction; it does
-not replace the build (`image-gen.md` goes medium by medium):
+**Image generation, when the user asks for it, and for every film.** Use an image tool when one is available and the
+user says to use it; otherwise stay procedural (say so if they asked and there is none). A film, trailer or Reel is
+the exception: when an image tool is available, its prop sheets, wall prints and cast come from it by default, built
+as paper (`film-bar.md` sections 1-3), because code-drawn prints alone left a film's shots sparse and flat. Never wait
+on it: if a call fails, stay procedural; everything in this skill is reachable without it. It makes references that
+set the direction; it does not replace the build (`image-gen.md` goes medium by medium):
 
 - **What to make:** a few direction frames of the project in this style, at the camera the work will use (a scene at
   its play camera, a page flat and frontal, the key shots of a video), for the user to choose from (the chosen one
@@ -198,7 +201,8 @@ PALETTE    8-12 hex DERIVED from this brief (palettes.md section 3), with roles:
 LIGHT      key colour + direction (azimuth / elevation deg), frontal fill ratio, shadow tint, night / practical lights
 LENS       fov, pitch (40-55), sharp band % of frame, max blur px@1080, what overlaps the bottom edge
 FORMAT     every deliverable: aspect and size (1920x1080, a 1080x1920 Reel, 1080x1350...), fps and length, the
-           platform and its safe area (formats.md); the view is authored for 16:9
+           platform and its safe area (formats.md). A film is staged and shot IN this shape from the shot plan on
+           (formats.md 3a, distances from fitShot); only an interactive scene may author 16:9 and let the harness derive
 GROUND     what this world's floor is made of and its own features (deck plates, sand ripples, snow drifts, moss,
            tiles); water only if the brief has it
 LAYOUT     the subject's own leading line (a lane, a corridor, a current, a ski run, a channel), landmarks, hero
@@ -221,13 +225,15 @@ Read only what the task needs, when it needs it (all files in `references/`). Th
 - **A 3D world you scroll or travel through** ("a site that scrolls through five worlds", a showcase, a product
   reveal): the same 3D path with the camera on a controller (`motion.md` section 11: `H.setCameraController`, `roam`,
   `glideSchedule`). Never flatten a brief for a 3D world into HTML cards.
-- **Film, trailer, Reel or any video:** `motion.md` section 11 (the film wiring: `autoOpen: false`, `H.cue`, `H.fold`,
-  the camera controller, `checkContinuity`, light over time with `H.mixMood`; and how a film differs from the game: a
-  moving camera, a bigger subject, more going on), `formats.md` (sizes, safe areas, export) and `sound.md`, on the 3D
-  path. `capture.py <project> shot:time=12.5` is a still at a film time. `python scripts/capture.py <project>
-  clip:timeline=10,60 --size reel --audio --verify-frames 4` renders it on the fixed clock, mixes the paper sounds
-  with the score and checks the MP4. The 2D path films only a walking hero's world, with no scripted camera and no
-  `--audio`.
+- **Film, trailer, Reel or any video:** `film-bar.md` first, all of it (the bar a first cut must meet: generated
+  prints, the shot plan, glow, framing, the audit), then `motion.md` section 11 (the film wiring: `autoOpen: false`,
+  `H.cue`, `H.fold`, the camera controller, `checkContinuity`, light over time with `H.mixMood`; and how a film
+  differs from the game: a moving camera, a bigger subject, more going on), `formats.md` (1 and 3a before the shot
+  plan: a 9:16 Short is staged, dressed and shot for the tall frame from the start; then sizes, safe areas, export)
+  and `sound.md`, on the 3D path. `capture.py <project> shot:time=12.5` is a still at a film time. `python
+  scripts/capture.py <project> clip:timeline=10,60 --size reel --audio --verify-frames 4` renders it on the fixed
+  clock, mixes the paper sounds with the score and checks the MP4. The 2D path films only a walking hero's world, with
+  no scripted camera and no `--audio`.
 - **2D scene, illustration, side-scroller:** start from `assets/templates/popup-2d/` (`harness-2d.js` as is + your
   own `scene.js`; it needs a hero); the same reading with `web-2d.md` sections 2-3 instead of `three-js.md`.
 - **Web page or app UI, HUD, menus** (cards, buttons, navigation, modals, forms): `paper-ui.md`, `web-2d.md` sections
@@ -246,7 +252,7 @@ Then, as questions come up:
 | Endless worlds, a camera that follows the hero, composition | `worlds.md` | `walkArea` / `camBox`, `H.inReach`, `H.printed`, the fill in the example `scene.js` |
 | Seeing the range; turning a prompt and references into a world | `gallery.md`, section 2 | `assets/gallery/*.jpg` |
 | Another frame: 9:16, square, 4:5, 4K, ultrawide, a phone page; platform sizes, safe areas, video export | `formats.md` | `?size=` `?aspect=` `?safe=`; `capture.py --size`, `timeline=`, `video=`, `route=`, `--audio` |
-| References and cutout sheets made with an image tool (only when asked) | section 2, then `image-gen.md` | `scripts/extract_cutouts.py`, `imageCard`, `scripts/measure.py --target` |
+| References and cutout sheets made with an image tool (when asked; a film by default) | section 2, then `image-gen.md`, `film-bar.md` 2-3 | `scripts/extract_cutouts.py`, `imageCard`, `scripts/measure.py --target` |
 | Weather, flyers, smoke, bursts, creatures that move | `motion.md` (12: a living world) | `lib/paper-life.js` |
 | Colour; paper sounds and music | `palettes.md`; `sound.md` | `assets/lights.json`; `lib/paper-sound.js`, `lib/paper-music.js` |
 | Planning, measuring, critiquing, finishing | `process.md` | `scripts/measure.py`, `scripts/ab_sheet.py` |
@@ -258,6 +264,9 @@ becomes code, never assemble a new subject from those parts; replace the scene, 
 
 ## 5. Workflow
 
+0. **Read before you build.** Open this file and every reference section 4 lists for your build path before the
+   first line of scene code. A film built after reading 2 of the 16 references came out as glossy stickers in a
+   sparse world, and the owner had to ask whether the skill was used at all.
 1. **Brief, references, spec.** Read the prompt and every reference the user gave, each by its kind (section 2),
    look at the gallery world closest to it and one far from it, then fill the paper spec. If you have one target
    image (user-supplied or generated), measure it with `scripts/measure.py`; otherwise the spec is the target.
@@ -346,7 +355,9 @@ otherwise):
       Passing gates do not show this (`process.md` section 6).
 - [ ] A film: a still of every shot (`time=`) checked as above; a camera move in every shot unless the brief asks
       for a locked frame; holds of 2-3 s at most; on a 2 fps contact sheet no two neighbours alike (`motion.md`
-      section 11).
+      section 11). Then the full render through `python scripts/film_audit.py film.mp4 --cuts ...` (void and
+      flicker gates), and every one of its contact sheets read against `film-bar.md` section 8. In a tall frame
+      look hardest at the line of sight to the hero, the bottom fifth and the side edges (`formats.md` 3a).
 
 ## 9. Gotchas
 
@@ -357,3 +368,6 @@ otherwise):
   of the source project kept asking for calmer, quieter, subtler in the game. When in doubt there, take something
   away. Calm is not empty: the same owner rejected a film for a small, sparse, slow scene and asked for "a dynamic
   scene with things going on, cinematic camera motions". The brief and the user's word set the level.
+- **A film's first cut is the one that counts.** An owner judges a film in one viewing and stops at the first empty
+  wall, doubled sign or flickering prop. Do not show a cut and wait for the list: meet `film-bar.md` and pass its
+  section 8 first. When a look is rejected, rebuild the sets from new assets rather than patching the old ones.

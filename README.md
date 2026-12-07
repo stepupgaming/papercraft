@@ -1,5 +1,9 @@
 # papercraft
 
+> **This fork** adds what two finished papercraft films taught the skill (`film-bar.md`, `film_audit.py`, tall-frame
+> staging in `formats.md` 3a, `fitShot()` / `blocksView()`) and `MODELS.md`, the local models that made them.
+> Agents: start with [AGENTS.md](AGENTS.md).
+
 An agent skill for building games, interactive scenes, web pages, animations and videos in one handcrafted
 **pop-up papercraft style**, for any subject: printed cardstock pieces with thin cut edges that fold up on hinges from
 a printed ground, soft layered shadows coloured by the world, a tilt-shift macro lens looking down into the world,
@@ -52,7 +56,8 @@ skills/papercraft/
 |-- SKILL.md                 the material model, direction from references, the paper spec, routing, workflow, checks
 |-- references/              loaded on demand: gallery, structures (the structure types), look, palettes,
 |                            mechanisms, motion, worlds, procedural art, formats (sizes, safe areas, export),
-|                            image-gen (optional references), sound, paper UI, three.js, 2D web, engines, process
+|                            image-gen (references, and a film's printed pieces), film-bar (what a film's first
+|                            cut must meet), sound, paper UI, three.js, 2D web, engines, process
 |-- assets/
 |   |-- lib/                 the plumbing, import as is:
 |   |                        paperkit-2d.js (paper sheets, cut outlines, ngon/roundedRect/cloud, outline validation,
@@ -79,7 +84,8 @@ skills/papercraft/
 `-- scripts/                 capture.py (headless frames and colour-checked MP4s at any format size, timeline=,
                              time= stills of a film, --audio mix, --loop, --verify-frames, walks, build report),
                              extract_cutouts.py (chroma-key
-                             cutout splitter and despill), measure.py (look metrics), ab_sheet.py, paper_textures.py
+                             cutout splitter and despill), measure.py (look metrics), ab_sheet.py, paper_textures.py,
+                             film_audit.py (a rendered film shot by shot: empty frames, z-fighting, contact sheets)
 tests/                       node tests/unit.mjs (the kit's engine-free parts); python tests/cutouts.py (the
                              cutout splitter on drawn sheets with known answers); python tests/browser.py (the
                              templates in a real browser: page errors, look gates, hero clipping, video frames

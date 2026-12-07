@@ -151,6 +151,28 @@ export function checkContinuity(evalFn, { duration = 10, fps = 60, maxPosStep = 
 }
 
 /**
+ * Frame a subject in the ACTUAL output frame, whatever its shape (16:9, 9:16, 1:1): the camera distance at which the
+ * subject fills `fill` of the frame height and stays inside `maxW` of the frame width, whichever needs the camera
+ * further back. Every film shot gets its distance from this, never from a number tuned on another shape, so a plan
+ * written once frames right in the format the brief asks for (formats.md section 3a).
+ *   frame: H.frame (or { fovY: degrees, aspect: w / h }).
+ *   h, w:  the subject's size in world units. Upright: its height and width (two characters side by side: both, and
+ *          the gap). Lying flat (a map, a page, letter tiles; flat: true): h is its depth on the ground, foreshortened
+ *          by the camera's pitch (pitchDeg).
+ *   fill:  share of the frame height (a character close shot 0.45-0.6 in 9:16, 0.6-0.8 in 16:9; a flat page 0.6-0.8).
+ *   maxW:  share of the frame width the subject may use (0.85: a margin on both sides).
+ * Returns { dist, viewH, viewW, by }: viewH / viewW are the frame's size in world units at the subject; by says which
+ * side decided ('height' | 'width'). Check `by`: 'width' in 9:16 means the subject is too wide for the frame: restage
+ * it (in depth, portrait paper, a 3/4 angle) rather than backing the camera off until it is small.
+ */
+export function fitShot(frame, { h = 0, w = 0, fill = 0.5, maxW = 0.85, flat = false, pitchDeg = 90 } = {}) {
+  const kH = 2 * Math.tan((frame.fovY * Math.PI) / 360), kW = kH * frame.aspect;
+  const hEff = flat ? h * Math.sin((pitchDeg * Math.PI) / 180) : h;
+  const dH = hEff / (fill * kH), dW = w / (maxW * kW), dist = Math.max(dH, dW, 1e-3);
+  return { dist, viewH: dist * kH, viewW: dist * kW, by: dW > dH ? 'width' : 'height' };
+}
+
+/**
  * Damped spring, sub-stepped at 240 Hz (frame-rate independent). hz = natural frequency, zeta = damping ratio.
  * Overshoot fraction = exp(-zeta*PI/sqrt(1-zeta^2)): zeta 0.55 = 12 %.
  */
@@ -355,4 +377,16 @@ export class WalkField {
     }
     return end({});
   }
+}
+
+// Is a scenery card on the line of sight? For a low shot (pitch < 30), true when the card at (x, z), w wide, stands
+// between the camera and what it looks at, or level with the target and near the line (a folded hill over the keeper,
+// Paper Town v2). Hide such cards in onStep: card.visible = !blocksView(card, camera.position, target, pitchDeg).
+export function blocksView({ x, z, w = 2 }, cam, target, pitchDeg) {
+  if (pitchDeg >= 30) return false;
+  const tx = (target.x ?? target[0]) - cam.x, tz = (target.z ?? target[2]) - cam.z, L = Math.hypot(tx, tz);
+  if (L < 1e-6) return false;
+  const ux = tx / L, uz = tz / L, px = x - cam.x, pz = z - cam.z;
+  const s = px * ux + pz * uz, d = Math.abs(px * uz - pz * ux);
+  return s > 0 && s < L + 0.5 && d < 2 + w / 2;
 }

@@ -13,9 +13,15 @@ phones; 9 Checks
 
 ## 1. One world, many frames
 
-- **Author for 16:9, deliver in any shape.** Every number in this skill (lens, band, blur, hero size, density) was
-  calibrated on 16:9 frames. Write the view for 16:9; the harness derives every other shape from it, so one scene
-  serves a YouTube cut, a Reel and a square post without three sets of numbers.
+- **A film is built in the shape it ships in.** The format is the first decision, not an export setting. A 9:16
+  Short is staged, dressed, printed and shot for a tall frame from the shot plan on (section 3a); a 16:9 film for a
+  wide one. Never write a film for 16:9 and let the harness turn it upright: the harness only crops and turns the
+  camera, so every close shot, every flat prop and every two-shot comes out "a 16:9 film stuffed into 9:16" (too
+  close, cut at the sides). That was the Paper Town v1 Short (2026-12-06), rejected by the owner for exactly this.
+  A brief that wants both a Short and a 16:9 cut gets two shot plans over the same world and two renders.
+- **Interactive scenes and walking games may derive.** A diorama, a game or a page that only opens in other shapes
+  can keep one 16:9-authored view: the harness derives every other shape from it (section 2). That rule is for a
+  free or walking camera, not for a scripted film.
 - **The same world in every format.** A format only decides how much of the world the frame shows and from where.
   The printed sheet covers every shape from 9:16 to 2.39:1, and a fill seeded per cell (each grid cell its own seed,
   `worlds.md` section 6) builds the same pieces in the same places, whichever frame is open. A fill drawn from one
@@ -74,6 +80,57 @@ Both templates take the output frame from `?size=1080x1920` (exactly those pixel
 - **A phone page** (interactive) is usually portrait, ~19.5:9 to 20:9 (section 8).
 - Big blurred foreground cards belong to every shape: place them across the actual frame (the templates read the
   frame's bottom edge: `H.groundAt(x, -1)` in 3D, `H.frame.cx` / `half(z)` in 2D), never at fixed 16:9 positions.
+
+## 3a. A film in its own frame (9:16 or 16:9, from the plan on)
+
+The brief's format goes on the FORMAT line before the shot plan, and every row of the plan is written for it. Asking
+for a Short must be enough: nothing gets reframed after the first render. Get each shot's distance from `fitShot`
+(`papercraft/lib/paper-motion.js`) with `H.frame`, never from a distance tuned in another shape. At 9:16 the
+harness's tall lens (fovY ~34) sees a frame 0.62 x d tall and only 0.35 x d wide at distance d: the width is what
+runs out.
+
+**9:16 (Shorts, Reels, TikTok).** Read top to bottom; stage in depth and height, not across.
+
+| Thing | 9:16 | 16:9 |
+|---|---|---|
+| One character, close | full body, 45-60 % of the frame height, feet 10-18 % above the bottom edge; the set above them in frame (wall, window, lamps, shelves). Aim at ~1.05-1.1 x their height with a low pitch (10-12 degrees): aiming at their chest leaves the bottom quarter as empty floor (Paper Town v2, the rival's office) | 60-80 % of the height, on a third, the set beside them |
+| Two characters | one behind the other, offset ~1/3 of the frame width (a 3/4 angle), the back one higher in frame; side by side only if both fit `fitShot` with `by: 'height'` | side by side, on the thirds |
+| A group or a room (a class, a crowd) | 2 columns, 2-3 rows in depth, the seats ~1.7 units off the centre line; fill the front rows, leave the back ones for whoever rises or turns, and shoot at 20-22 degrees so faces stack up the frame. Three columns across leave the outer two cut by the edges and the kids at 6 % of the height (Paper Town v2, the schoolroom) | a lower, wider shot, rows across |
+| Flat paper in frame (maps, letters, documents, ledgers, newspapers, cards) | portrait sheets (~8 x 11); a two-page spread becomes one page; desk dressing above and below the sheet, not beside it | landscape sheets, a spread, dressing beside |
+| Words on the ground or a sign (tiles, a stamp, a shop sign) | the whole word inside 80 % of the frame width at that shot's distance: size the letters from `viewW`, not from a 16:9 still | the same rule, more width |
+| A wide machine or vehicle (a press, a car, a counter) | shot at 3/4 (azimuth 0.4-0.6 rad), so it foreshortens into the depth; what it throws (sheets, steam) rises into the top of the frame | side-on works |
+| A road, river or lane | runs from the bottom edge up into the frame (the camera along it) | crosses the frame |
+| Text cards and the end card | stacked lines, centred, inside the safe box (section 5) | one line across |
+
+- **What stands between the camera and the subject.** A tall frame at a low pitch puts near scenery (hills, trees,
+  fences) across the subject. Hide or move any piece nearer to the camera than ~0.7 x the shot's distance in a low
+  shot, and also any piece on the line from the camera to what it looks at, however far: a folded hill 8 units
+  back still covered the store keeper in Paper Town v2. In `onStep`, for each scenery card: project it on the flat
+  camera-to-target line (`s`), measure its distance off that line (`d`), and hide it when `0 < s < L + 0.5` and
+  `d < 2 + w/2` (pitch under 30): `blocksView()` in `paper-motion.js` does this. Check the first, middle and last
+  frame of every shot.
+- **The bottom fifth of a tall frame.** Dressing set near the camera for a 16:9 wide (oil cans, a basket of rolls,
+  paper balls) lands in the bottom 20 % of a 9:16 frame, big and cut by the edge. Put dressing around the subject's
+  feet or behind them, never between the lens and the subject.
+- **The hero inside the edges.** At 0.35 x d wide, a hero 1 unit off the target is near the edge. Aim at the hero
+  (or the midpoint of the hero and the prop they use), not at the set's centre; check the hero's whole body at the
+  first and last frame of the move.
+- **A prop beside a person.** Put the person in front of a prop that moves (a drawer, a door, a press), not beside
+  it at the same depth: a sliding drawer covered the clerk's face (Paper Town v2).
+- **Particles sized to the shot.** Smoke, dust and puffs stay under ~1/10 of the frame width in the widest shot
+  that shows them, without shadows; a chimney puff at 0.9 units read as a cloud at 9:16.
+- **Dark round marks on the floor.** At a low pitch a dark ellipse (an ink stain, a rug, a hole in the paper) reads
+  as a pit or a shadow. Keep printed floor marks faint (alpha 0.2 or less) and small.
+- **Letters on a sign.** Place them on the sign's surface measured from the prop image (the board's centre as a
+  fraction of the card height times the card's height), never by eye; size them to ~80 % of the board width and
+  check a close still. The Paper Town v2 shop name sat on the porch roof under its board.
+- **Sets are built for the frame they are seen in.** A 9:16 set needs height (a back wall with a window, shelves,
+  hanging lamps, a ceiling beam) more than width; a 16:9 set needs width. Write the BACK column of the shot plan for
+  the format's shape (`film-bar.md` section 4).
+- **Check by `by`.** If `fitShot` answers `by: 'width'` for a 9:16 close shot, the staging is wide: restage it (in
+  depth, a portrait prop, a 3/4 angle) instead of backing the camera off until the subject is small.
+- **Review frames at the delivery size.** Stills and contact sheets at 1080x1920 (`capture.py --size reel`): a
+  still at 16:9 tells nothing about the Short.
 
 ## 4. Standard formats
 

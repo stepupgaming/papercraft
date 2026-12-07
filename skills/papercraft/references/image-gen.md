@@ -1,4 +1,4 @@
-# Making references with an image tool (optional, only when the user asks)
+# Making references with an image tool (when the user asks, and for films)
 
 How to use an image tool to make references for a project's idea: images that set the direction for its look and its
 elements, in any medium this skill builds (a game or interactive scene, a 2D scene or illustration, a web page or app
@@ -6,19 +6,21 @@ UI, an animation or video). Nothing in this skill depends on it: the work itself
 the paper spec alone is a complete target. SKILL.md section 2 gives the approach in brief; this file goes medium by
 medium.
 
-Read this when: the user asked you to use an image tool and one is available. Without one, the spec is the target and
-`procedural-art.md` makes the prints; you lose nothing essential.
+Read this when: the user asked you to use an image tool and one is available, or you are making a film and one is
+available (then `film-bar.md` sections 2-3 first). Without one, the spec is the target and `procedural-art.md` makes
+the prints.
 
 Contents: 1 Rules; 2 What to make, by medium; 3 Writing the prompt; 4 Image inputs and their roles; 5 Explore, then
 converge; 6 A consistent set; 7 Using what you made; 8 Generated images inside the work; 9 What to reject
 
 ## 1. Rules
 
-- **Only when the user asks, and never load-bearing.** Use the tool when the user says to and it is there. Never wait
-  on it, and keep the work complete without any generated image: if a call fails, retry at most once, then stay
-  procedural (`procedural-art.md`).
+- **When the user asks, and for films.** Use the tool when the user says to and it is there. A film is the exception:
+  its prop sheets, wall prints and cast come from the tool by default, as section 8 and `film-bar.md` describe, and
+  they go inside the work. Never wait on it, and keep the work complete without any generated image: if a call fails,
+  retry at most once, then stay procedural (`procedural-art.md`).
 - **References first.** The value is direction: how the project looks, what its elements are, how its light and mood
-  feel. Generated images go inside the work only when the user wants that (section 8).
+  feel. Generated images go inside the work only when the user wants that, or in a film (section 8).
 - **Look at every output.** Keep the calls few, regenerate sparingly, and keep a short log: the prompt, the image
   inputs, the verdict, what you took from it. Show the user the candidates; their pick decides.
 - **Generated images are idealised.** Steer by them and measure toward them, but the finish line is the user's eye
@@ -139,8 +141,8 @@ one by one. Feed the user's references in only for what they give.
 
 ## 8. Generated images inside the work
 
-Only when the user wants generated art in the work itself: prints on cards, icons and ornaments on a page, plates for
-a video. Everything above still holds, and:
+When the user wants generated art in the work itself, and in every film (`film-bar.md` section 2): prints on cards,
+icons and ornaments on a page, plates for a video. Everything above still holds, and:
 
 - **Sheets, not single images:** one kind of piece per sheet, flat and frontal, in a fixed grid with a known count in
   reading order and wide gaps, on one flat key colour that appears in no piece (choose another key when the subject
